@@ -182,6 +182,23 @@ def test_build_refuses_unbundleable_and_unknown_layers():
             plan(bad, "personal", PackStore())
 
 
+def test_layer_prints_do_not_pollute_stdout(capsys):
+    @register
+    class Noisy(Layer):
+        name, cost = "noisy", 1
+
+        def analyze(self, img):
+            print("downloading weights...")
+            return LayerResult(self.name, "no_signal")
+
+    try:
+        Pipeline(layer_specs=[{"name": "noisy"}]).run(ImageInput(png_bytes()))
+    finally:
+        REGISTRY.pop("noisy")
+    out = capsys.readouterr()
+    assert out.out == "" and "downloading" in out.err
+
+
 # ---------- calibration ----------
 def test_apply_fusion_math():
     cal = {"fusion": {"features": ["a", "b"], "weights": [1.0, 0.0], "bias": 0.0, "threshold": 0.7}}

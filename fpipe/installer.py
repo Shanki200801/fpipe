@@ -30,7 +30,7 @@ REGISTRY = {
                 "7bee48f3476c75616c3c5721ab256ff8", "TruFor/test_docker"),
         "link": ("code", "../../vendor/TruFor/test_docker/src"),
     },
-    "trustmark": {"pip": "trustmark", "note": "weights are fetched by the library on first use"},
+    "trustmark": {"pip": "trustmark", "prefetch": "from trustmark import TrustMark; TrustMark(verbose=False, model_type='Q')"},
 }
 
 
@@ -58,6 +58,8 @@ def install(name: str):
     pack_dir = packs_dir() / name
     if "pip" in r:
         subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", r["pip"]])
+    if "prefetch" in r:  # download weights now, not in the middle of the first analysis
+        subprocess.check_call([sys.executable, "-c", r["prefetch"]])
     if "hf" in r:
         from huggingface_hub import hf_hub_download
 

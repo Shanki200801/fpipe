@@ -1,0 +1,9 @@
+n source photos=25; scored=200; mean latency=3183 ms
+[png] pristine mean score=0.163; threshold at 5% FPR = 0.453
+  splice    AUROC=0.984  detected@5%FPR=1.00  mean score=0.989
+  copymove  AUROC=0.987  detected@5%FPR=1.00  mean score=0.988
+  blur      AUROC=0.965  detected@5%FPR=0.96  mean score=0.954
+[jpeg90] pristine mean score=0.160; threshold at 5% FPR = 0.533
+  splice    AUROC=0.986  detected@5%FPR=0.96  mean score=0.978
+  copymove  AUROC=0.971  detected@5%FPR=0.96  mean score=0.943
+  blur      AUROC=0.966  detected@5%FPR=0.92  mean score=0.932

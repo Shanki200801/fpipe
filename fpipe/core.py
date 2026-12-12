@@ -1,7 +1,9 @@
 """Core types: image bundle, layer result, layer base class, registry."""
 from __future__ import annotations
 
+import contextlib
 import io
+import sys
 import time
 from dataclasses import dataclass, field, asdict
 from typing import Any, Callable, Dict, Optional, Type
@@ -78,7 +80,9 @@ class Layer:
     def run(self, img: ImageInput) -> LayerResult:
         t = time.perf_counter()
         try:
-            res = self.analyze(img)
+            # third-party model code print()s to stdout (e.g. weight downloads); keep stdout pure JSON
+            with contextlib.redirect_stdout(sys.stderr):
+                res = self.analyze(img)
         except Exception as e:  # a failing layer must never kill the pipeline
             res = LayerResult(self.name, "unavailable", notes=[f"{type(e).__name__}: {e}"])
         res.ms = (time.perf_counter() - t) * 1000

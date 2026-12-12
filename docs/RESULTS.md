@@ -64,7 +64,7 @@ Detection by generator, strict / including `possible_ai`:
 |---|---|---|
 | `c2pa` | self-signed test files declaring AI vs camera origin | both handled correctly; test cert reported as untrusted |
 | `watermark` | TrustMark embedded into 30 real photos | 30/30 clean, 30/30 JPEG-75, 30/30 half-size; 0/30 false positives |
-| `trufor` | synthetic edits, see `logs/tamper.log` | TAMPER_PLACEHOLDER |
+| `trufor` | 25 real photos, each with a splice, copy-move and blurred patch, saved as PNG and JPEG-90 (`logs/tamper.log`) | PNG: AUROC 0.98 / 0.99 / 0.97, detected 100% / 100% / 96% at 5% FPR. JPEG-90: 0.99 / 0.97 / 0.97, detected 96% / 96% / 92%. About 3 s per 512 px image. Synthetic edits are easier than skilled real forgeries |
 
 The watermark test uses the library's own encoder: it shows the decoder is wired correctly, not that any
 provider's images carry this mark. SynthID cannot be checked locally.
