@@ -1,53 +1,82 @@
-# Benchmark results (CPU, zero-shot, default thresholds)
+# Test results (run 2026-12-13, CPU only: 16 cores, 14 GB RAM, no GPU)
 
-Data: WasItAI public split (CC-licensed real photos + images from 19 current generators), originals plus
-WhatsApp / Instagram / re-shared copies. Machine: 16-core CPU, no GPU. All models used as published, no tuning.
-Metrics: AUROC, and detection rate (TPR) at a threshold set so only 1% / 5% of REAL images are flagged.
+Raw logs: [`docs/logs/`](logs/). Per-image scores: [`runs/`](../runs/). Reproduce: `python bench/get_data.py && bash bench/reproduce.sh`.
 
-## 1. Raw split (Community-Forensics, all 747 originals + 3 social copies each)
+## Datasets
 
-| variant   | n_ai | n_real | AUROC | TPR@1%FPR | TPR@5%FPR |
-|-----------|-----:|-------:|------:|----------:|----------:|
-| original  | 261  | 484    | 0.766 | 0.295     | 0.387     |
-| whatsapp  | 261  | 482    | 0.685 | 0.130     | 0.314     |
-| instagram | 261  | 482    | 0.674 | 0.157     | 0.330     |
-| reshared  | 261  | 482    | 0.676 | 0.138     | 0.291     |
+| Set | Real | AI | Images | Preparation |
+|---|---|---|---|---|
+| **WasItAI-768** | 484 CC-licensed photos | 239 from 19 generators released up to 2026 | 723 | center-crop 768 px, no resampling |
+| **Defactify-432** | 600 MS-COCO photos | 600: SD 2.1, SDXL, SD3, Midjourney v6 | 1200 | center-crop 432 px, no resampling |
 
-Social-media recompression roughly halves detection at a fixed 1% false-positive rate. Latency 190 ms/image.
-Per-generator recall at threshold 0.5 ranges from 0% (Grok Imagine) to 100% (HiDream): it behaves like a
-detector of specific generator families, not a general one.
+Each also has a JPEG-70 copy. DALL-E 3 images in Defactify are only 270 px, so they are **not** covered.
 
-## 2. Resolution confound (important)
+Cropping matters: in the raw WasItAI split real photos have a median of 12 MP and AI images 1 MP, and scores
+correlate with size (r = -0.40). Uncontrolled numbers partly measure resolution.
 
-The split is confounded: real photos have a median of 12 MP (up to 200 MP), AI images a median of 1 MP.
-Scores correlate with resolution (Community-Forensics r = -0.40 with log-MP). Raw-split numbers therefore
-partly measure image size. B-Free, which does not resize, scored AUROC 0.39 on the raw originals (below chance;
-60 AI + 59 real subsample). I verified the B-Free integration reproduces the authors' reference logits exactly
-on their demo images (-5.937, -4.442, 4.431, 3.850), so that result is a property of the data, not a wrapper bug.
+## 1. Classifier quality (threshold-free)
 
-## 3. Resolution-controlled set (center-crop 768x768, no resampling, lossless)
+| Model | Set | AUROC | AUROC after JPEG-70 | detection @1% FPR* | latency |
+|---|---|---|---|---|---|
+| commfor | WasItAI-768 | 0.802 | 0.730 | 17% | 0.19 s |
+| commfor | Defactify-432 | 0.975 | 0.972 | 69% | 0.13 s |
+| bfree | WasItAI-768 | 0.560 | - | 4% | 5.9 s |
+| bfree | Defactify-432 (120-image subsample) | 0.877 | - | 68% | 6 s |
 
-723 images (239 AI, 484 real); 24 originals smaller than 768 px dropped (22 of them AI, so this set is
-biased toward generators that output larger images).
+\* threshold chosen on the same set's real images: the best case, not what you get on new data.
 
-| scorer             | AUROC (95% CI)      | TPR@1%FPR | TPR@5%FPR | latency/img |
-|--------------------|---------------------|----------:|----------:|------------:|
-| commfor (MIT)      | 0.802 [0.767-0.837] | 0.167     | 0.385     | 0.19 s      |
-| bfree (nonprofit)  | 0.560 [0.522-0.609] | 0.042     | 0.142     | 5.9 s       |
-| fusion: mean       | 0.697               | 0.130     | 0.331     |             |
-| fusion: max        | 0.690               | 0.167     | 0.285     |             |
+Both models are much better on the Stable Diffusion era than on 2026 generators. Fusing them added nothing
+(AUROC 0.899 pooled, same as commfor alone), so `bfree` is not in the default pipeline.
 
-## Takeaways
+Raw (uncropped) WasItAI, with social-media copies: commfor AUROC 0.766 original, 0.685 WhatsApp, 0.674
+Instagram, 0.676 re-shared.
 
-1. Best zero-shot learned layer here is Community-Forensics, and it is still weak: ~17% detection at 1% FPR.
-2. B-Free (the paper reports strong robustness) did not transfer to these 2026 generators on CPU at the default threshold.
-3. Naive fusion of an uninformative scorer with a good one HURTS. Fusion needs calibration/weighting on
-   labelled data from the target domain; do not average blindly.
-4. Learned layers must be presented as weak evidence. Provenance layers (C2PA, watermark) carry the strong claims.
-5. Any benchmark must control for resolution/format; compare layers on identical images.
+## 2. Thresholds do not transfer (the most important result)
+
+| Threshold fitted on (target FPR) | tested on | real photos flagged | AI detected |
+|---|---|---|---|
+| Defactify (1%) | WasItAI | **16.5%** | 59% |
+| Defactify (5%) | WasItAI | **40.7%** | 85% |
+| WasItAI (1%) | Defactify | 0.0% | 26% |
+| WasItAI (5%) | Defactify | 0.3% | 59% |
+
+So the shipped thresholds are the conservative WasItAI ones. This choice was made after looking at both sets,
+so treat it as tuned on them, not as a blind test.
+
+## 3. What the shipped default does
+
+| | real photos flagged | AI detected |
+|---|---|---|
+| `suspicious_ai` (strict, 0.93) on WasItAI-768 | 1.4% | 23% |
+| `suspicious_ai` (strict, 0.93) on Defactify-432 | 0.0% | 26% |
+| `suspicious_ai` or `possible_ai` (>0.14) on WasItAI-768 | 7.0% | 46% |
+| `suspicious_ai` or `possible_ai` (>0.14) on Defactify-432 | 0.3% | 59% |
+
+Detection by generator, strict / including `possible_ai`:
+
+- Defactify: SD 2.1 55/86%, SDXL 34/75%, SD3 13/51%, Midjourney v6 **1/21%**
+- WasItAI, strong: FLUX.2 80/100%, HiDream 77/100%, Kling 60/100%
+- WasItAI, near-blind: FLUX.3 0/9%, Recraft 0/6%, Grok Imagine 0/12% (8-20 images per generator, wide error)
+
+## 4. Other layers
+
+| Layer | Test | Result |
+|---|---|---|
+| `c2pa` | self-signed test files declaring AI vs camera origin | both handled correctly; test cert reported as untrusted |
+| `watermark` | TrustMark embedded into 30 real photos | 30/30 clean, 30/30 JPEG-75, 30/30 half-size; 0/30 false positives |
+| `trufor` | synthetic edits, see `logs/tamper.log` | TAMPER_PLACEHOLDER |
+
+The watermark test uses the library's own encoder: it shows the decoder is wired correctly, not that any
+provider's images carry this mark. SynthID cannot be checked locally.
+
+## 5. Software tests
+
+- 21 automated tests (`logs/pytest.log`): license policy, each rule-based layer, verdict combination, early
+  stop, calibration, ONNX vs PyTorch parity, HTTP server, build refusals.
+- Headless-browser test of the upload page, including refusal without the token (`logs/ui_e2e.log`).
+- Fresh clone in a new virtualenv following the README (`logs/fresh_install.log`).
 
 ## Limitations
 
-Small public set (wide CIs); one dataset; thresholds are the authors' defaults (uncalibrated); the crop set
-excludes small images; no manipulation (splice/inpaint) benchmark yet (L5 not built); results are CPU-only and
-say nothing about accuracy on any private image domain.
+Small public sets; one classifier family carries the detection; no real-world forgery benchmark (CASIA etc.);
+Linux only for the built binary; thresholds must be re-fitted on your own image source before any real use.

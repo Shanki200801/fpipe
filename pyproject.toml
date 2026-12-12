@@ -11,7 +11,7 @@ dependencies = ["pillow", "numpy", "pyyaml", "onnxruntime", "c2pa-python", "toml
 torch = ["torch", "torchvision", "timm", "safetensors", "trustmark", "yacs", "einops", "huggingface_hub", "onnx"]
 bench = ["pandas", "scikit-learn", "pyarrow", "huggingface_hub"]
 build = ["pyinstaller"]
-dev = ["pytest"]
+dev = ["pytest", "pandas", "scikit-learn"]
 
 [project.scripts]
 fpipe = "fpipe.cli:main"
