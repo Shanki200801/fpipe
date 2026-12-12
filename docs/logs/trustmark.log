@@ -1,0 +1,3 @@
+n=30
+detection of marked images: {'clean': '30/30', 'jpeg75': '30/30', 'resize50': '30/30'}
+false positives on unmarked real images: 0/30

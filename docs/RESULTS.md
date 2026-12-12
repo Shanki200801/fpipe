@@ -71,7 +71,7 @@ provider's images carry this mark. SynthID cannot be checked locally.
 
 ## 5. Software tests
 
-- 21 automated tests (`logs/pytest.log`): license policy, each rule-based layer, verdict combination, early
+- 22 automated tests (`logs/pytest.log`): license policy, each rule-based layer, verdict combination, early
   stop, calibration, ONNX vs PyTorch parity, HTTP server, build refusals.
 - Headless-browser test of the upload page, including refusal without the token (`logs/ui_e2e.log`).
 - Fresh clone in a new virtualenv following the README (`logs/fresh_install.log`).

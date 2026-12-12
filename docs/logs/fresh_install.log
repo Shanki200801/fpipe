@@ -1,0 +1,26 @@
+# Fresh clone + new virtualenv following README (run 2026-12-13T03:55:48+05:30)
+=== venv
+=== torch
+=== package
+=== install commfor
+installed commfor-384  (MIT. Run tools/export_onnx.py afterwards for the torch-free ONNX backend.)
+=== export
+exported packs/commfor-384/model.onnx 87.4 MB
+max abs logit diff: 2.8405338525772095e-06
+PARITY OK
+=== install trustmark
+installed trustmark  (weights are fetched by the library on first use)
+=== install trufor bfree-504
+installed trufor
+installed bfree-504
+=== fixtures+tests
+.....................                                                    [100%]
+21 passed in 5.56s
+
+# After fixing first-use stdout pollution (same clone, watermark weights deleted first)
+22 passed
+=== full pipeline, watermark weights absent
+no_ai_signal {c2pa, metadata, watermark, commfor, trufor: all no_signal}   (valid JSON on stdout)
+=== build -> 143 MB binary
+=== binary via pipe, empty env
+no_ai_signal {c2pa, metadata, commfor: all no_signal}

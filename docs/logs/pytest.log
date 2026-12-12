@@ -1,27 +1,28 @@
-# 2026-12-13T02:37:26+05:30 pytest
+# 2026-12-13T03:55:48+05:30 pytest
 ============================= test session starts ==============================
-collecting ... collected 21 items
+collecting ... collected 22 items
 
 tests/test_fpipe.py::test_policy_commercial_refuses_noncommercial_and_unknown PASSED [  4%]
 tests/test_fpipe.py::test_policy_personal_allows_with_warning PASSED     [  9%]
-tests/test_fpipe.py::test_policy_rejects_bad_value PASSED                [ 14%]
-tests/test_fpipe.py::test_bundled_pack_licenses_are_declared PASSED      [ 19%]
-tests/test_fpipe.py::test_metadata_detects_ai_markers_in_png_text PASSED [ 23%]
-tests/test_fpipe.py::test_metadata_clean_png_is_no_signal PASSED         [ 28%]
-tests/test_fpipe.py::test_metadata_flags_editing_software PASSED         [ 33%]
-tests/test_fpipe.py::test_c2pa_no_manifest_is_no_signal PASSED           [ 38%]
-tests/test_fpipe.py::test_c2pa_declared_ai_vs_camera PASSED              [ 42%]
-tests/test_fpipe.py::test_combine_rules_priority PASSED                  [ 47%]
-tests/test_fpipe.py::test_garbage_input_degrades_to_unknown_not_crash PASSED [ 52%]
-tests/test_fpipe.py::test_early_stop_skips_expensive_layers PASSED       [ 57%]
-tests/test_fpipe.py::test_license_policy_skips_layer_in_pipeline PASSED  [ 61%]
-tests/test_fpipe.py::test_unknown_layer_name_is_a_clear_error PASSED     [ 66%]
-tests/test_fpipe.py::test_review_band_gives_possible_ai PASSED           [ 71%]
-tests/test_fpipe.py::test_shipped_pipelines_load PASSED                  [ 76%]
-tests/test_fpipe.py::test_build_refuses_unbundleable_and_unknown_layers PASSED [ 80%]
-tests/test_fpipe.py::test_apply_fusion_math PASSED                       [ 85%]
+tests/test_fpipe.py::test_policy_rejects_bad_value PASSED                [ 13%]
+tests/test_fpipe.py::test_bundled_pack_licenses_are_declared PASSED      [ 18%]
+tests/test_fpipe.py::test_metadata_detects_ai_markers_in_png_text PASSED [ 22%]
+tests/test_fpipe.py::test_metadata_clean_png_is_no_signal PASSED         [ 27%]
+tests/test_fpipe.py::test_metadata_flags_editing_software PASSED         [ 31%]
+tests/test_fpipe.py::test_c2pa_no_manifest_is_no_signal PASSED           [ 36%]
+tests/test_fpipe.py::test_c2pa_declared_ai_vs_camera PASSED              [ 40%]
+tests/test_fpipe.py::test_combine_rules_priority PASSED                  [ 45%]
+tests/test_fpipe.py::test_garbage_input_degrades_to_unknown_not_crash PASSED [ 50%]
+tests/test_fpipe.py::test_early_stop_skips_expensive_layers PASSED       [ 54%]
+tests/test_fpipe.py::test_license_policy_skips_layer_in_pipeline PASSED  [ 59%]
+tests/test_fpipe.py::test_unknown_layer_name_is_a_clear_error PASSED     [ 63%]
+tests/test_fpipe.py::test_review_band_gives_possible_ai PASSED           [ 68%]
+tests/test_fpipe.py::test_shipped_pipelines_load PASSED                  [ 72%]
+tests/test_fpipe.py::test_build_refuses_unbundleable_and_unknown_layers PASSED [ 77%]
+tests/test_fpipe.py::test_layer_prints_do_not_pollute_stdout PASSED      [ 81%]
+tests/test_fpipe.py::test_apply_fusion_math PASSED                       [ 86%]
 tests/test_fpipe.py::test_calibration_hits_target_fpr PASSED             [ 90%]
 tests/test_fpipe.py::test_commfor_onnx_matches_torch PASSED              [ 95%]
 tests/test_fpipe.py::test_http_server_roundtrip PASSED                   [100%]
 
-============================= 21 passed in 16.39s ==============================
+============================== 22 passed in 6.14s ==============================
