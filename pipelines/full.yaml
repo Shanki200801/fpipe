@@ -1,0 +1,12 @@
+# Everything that is installed, including manipulation localisation (TruFor, non-commercial license).
+pipeline: full
+license_policy: personal
+layers:
+  - c2pa
+  - metadata
+  - watermark
+  - commfor
+  - {name: trufor, heatmap_dir: heatmaps, max_side: 1024}
+stop_early_on: [c2pa]
+calibration: ../calibration/wasitai-fpr1.json
+review_calibration: ../calibration/wasitai-fpr5.json   # in between -> possible_ai

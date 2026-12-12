@@ -1,0 +1,7 @@
+# Fast, low-false-alarm default. Runs on CPU; the classifier uses ONNX (no PyTorch needed).
+pipeline: default
+license_policy: personal        # personal | commercial | any
+layers: [c2pa, metadata, commfor]
+stop_early_on: [c2pa]           # a signed AI declaration short-circuits the rest
+calibration: ../calibration/wasitai-fpr1.json   # conservative threshold, see docs/RESULTS.md
+review_calibration: ../calibration/wasitai-fpr5.json   # in between -> possible_ai

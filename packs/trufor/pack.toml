@@ -1,0 +1,14 @@
+name = "trufor"
+version = "1.0"
+kind = "localizer"
+code_dir = "code"                      # symlink -> vendor/TruFor/test_docker/src (authors' code, not copied)
+weights = "code/../weights/trufor.pth.tar"
+threshold = 0.5
+
+[license]
+spdx = "LicenseRef-GRIP-UNINA-Nonprofit"
+commercial_use = false
+redistribution = false
+attribution_required = true
+source_url = "https://github.com/grip-unina/TruFor"
+notes = "GRIP-UNINA (Univ. Naples Federico II). Informational and nonprofit use only; cite Guillaro et al., CVPR 2023. Also bundles CMX code (see LICENSE_CMX.txt in the TruFor repo)."

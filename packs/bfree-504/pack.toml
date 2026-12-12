@@ -1,0 +1,15 @@
+name = "bfree-504"
+version = "1.0"
+kind = "classifier"
+arch = "timm_c5i504_vit_base_patch14_reg4_dinov2.lvd142m"
+code_dir = "code"                         # symlink -> vendor/B-Free/code (authors' code, not copied)
+weights = "code/weights/BFREE_dino2reg4/model_epoch_best.pth"
+threshold = 0.5
+
+[license]
+spdx = "LicenseRef-GRIP-UNINA-Nonprofit"
+commercial_use = false
+redistribution = false
+attribution_required = true
+source_url = "https://github.com/grip-unina/B-Free"
+notes = "GRIP-UNINA (Univ. Naples Federico II). Informational and nonprofit use only; industrial or profit-oriented use prohibited; cite Guillaro et al., CVPR 2025."

@@ -1,0 +1,15 @@
+name = "commfor-384"
+version = "1.0"
+kind = "classifier"
+arch = "vit_small_patch16_384"
+input_size = 384
+weights = "model.safetensors"
+threshold = 0.5
+
+[license]
+spdx = "MIT"
+commercial_use = true
+redistribution = true
+attribution_required = true
+source_url = "https://huggingface.co/OwensLab/commfor-model-384"
+notes = "Park & Owens, Community Forensics (CVPR 2025). Code MIT, weights MIT (HF tag). Training data generated mostly by OpenRAIL-M models; dataset CC-BY-4.0."

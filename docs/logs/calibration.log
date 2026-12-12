@@ -1,0 +1,54 @@
+=============== combined fit, target FPR 1%
+calibration written to calibration/combined-fpr1.json  (n=3846, ai=1678, target FPR=1%)
+out-of-sample (group CV):
+  commfor    auroc=0.899  tpr@1%fpr=0.264  achieved_fpr=0.010
+  fusion     auroc=0.899  tpr@1%fpr=0.263  achieved_fpr=0.010
+--- fit on wasitai, tested on defactify
+calibration: calibration/wasitai-fpr1.json (target FPR 1%, fitted on n=1446)
+layer      variant     n_ai n_real  AUROC detected false pos
+commfor    jpeg70       600    600  0.972    0.115     0.000
+commfor    original     600    600  0.975    0.258     0.000
+--- fit on defactify, tested on wasitai
+calibration: calibration/defactify-fpr1.json (target FPR 1%, fitted on n=2400)
+layer      variant     n_ai n_real  AUROC detected false pos
+commfor    jpeg70       239    484  0.730    0.322     0.093
+commfor    original     239    484  0.802    0.590     0.165
+--- combined threshold on each dataset (in-sample)
+calibration: calibration/combined-fpr1.json (target FPR 1%, fitted on n=3846)
+layer      variant     n_ai n_real  AUROC detected false pos
+commfor    jpeg70       239    484  0.730    0.079     0.010
+commfor    original     239    484  0.802    0.310     0.033
+calibration: calibration/combined-fpr1.json (target FPR 1%, fitted on n=3846)
+layer      variant     n_ai n_real  AUROC detected false pos
+commfor    jpeg70       600    600  0.972    0.208     0.000
+commfor    original     600    600  0.975    0.390     0.002
+=============== combined fit, target FPR 5%
+calibration written to calibration/combined-fpr5.json  (n=3846, ai=1678, target FPR=5%)
+out-of-sample (group CV):
+  commfor    auroc=0.899  tpr@5%fpr=0.539  achieved_fpr=0.051
+  fusion     auroc=0.899  tpr@5%fpr=0.539  achieved_fpr=0.051
+--- fit on wasitai, tested on defactify
+calibration: calibration/wasitai-fpr5.json (target FPR 5%, fitted on n=1446)
+layer      variant     n_ai n_real  AUROC detected false pos
+commfor    jpeg70       600    600  0.972    0.355     0.003
+commfor    original     600    600  0.975    0.585     0.003
+--- fit on defactify, tested on wasitai
+calibration: calibration/defactify-fpr5.json (target FPR 5%, fitted on n=2400)
+layer      variant     n_ai n_real  AUROC detected false pos
+commfor    jpeg70       239    484  0.730    0.661     0.312
+commfor    original     239    484  0.802    0.854     0.407
+--- combined threshold on each dataset (in-sample)
+calibration: calibration/combined-fpr5.json (target FPR 5%, fitted on n=3846)
+layer      variant     n_ai n_real  AUROC detected false pos
+commfor    jpeg70       239    484  0.730    0.280     0.068
+commfor    original     239    484  0.802    0.544     0.132
+calibration: calibration/combined-fpr5.json (target FPR 5%, fitted on n=3846)
+layer      variant     n_ai n_real  AUROC detected false pos
+commfor    jpeg70       600    600  0.972    0.465     0.005
+commfor    original     600    600  0.975    0.707     0.015
+calibration/combined-fpr1.json threshold = 0.6512
+calibration/combined-fpr5.json threshold = 0.0366
+calibration/defactify-fpr1.json threshold = 0.0208
+calibration/defactify-fpr5.json threshold = 0.0015
+calibration/wasitai-fpr1.json threshold = 0.9315
+calibration/wasitai-fpr5.json threshold = 0.14

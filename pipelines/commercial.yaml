@@ -1,0 +1,7 @@
+# Only packs whose license permits commercial use; others are refused and listed in the result.
+pipeline: commercial
+license_policy: commercial
+layers: [c2pa, metadata, watermark, commfor, trufor, bfree]
+stop_early_on: [c2pa]
+calibration: ../calibration/wasitai-fpr1.json
+review_calibration: ../calibration/wasitai-fpr5.json   # in between -> possible_ai

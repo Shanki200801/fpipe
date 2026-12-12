@@ -1,0 +1,6 @@
+# Catches more, raises more false alarms (threshold fitted for 5% FPR on the WasItAI set).
+pipeline: sensitive
+license_policy: personal
+layers: [c2pa, metadata, watermark, commfor]
+stop_early_on: [c2pa, watermark]
+calibration: ../calibration/wasitai-fpr5.json

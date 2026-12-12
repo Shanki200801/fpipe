@@ -1,0 +1,12 @@
+
+### calibration/wasitai-fpr1.json  (threshold 0.9315)
+wasitai-768: false positives 1.4% of 484 real; detected 22.6% of 239 AI
+   blackforestlabs/flux-3 0% (11); recraft/v4.1 0% (16); xai/grok-imagine-image/v2.0 0% (8); ideogram/v4.5 6% (17); bytedance/seedream/v5/pro 7% (14); flux-2-pro 8% (13); openai/gpt-image-2 8% (12); meta/muse-image 8% (12); nano-banana-pro 10% (20); google/nano-banana-2.1 14% (14); alibaba/qwen-image-3 20% (15); luma/agent/uni-1/v1 23% (13); microsoft/mai-image-2.5 25% (12); z-image/turbo 38% (8); qwen-image-2512 43% (7); krea-2/turbo 43% (14); kling-image/v3 60% (10); hidream-o1-image 77% (13); flux-2 80% (10)
+defactify-432: false positives 0.0% of 600 real; detected 25.8% of 600 AI
+   midjourney-v6 1% (150); sd3 13% (150); sdxl 34% (150); sd2.1 55% (150)
+
+### calibration/wasitai-fpr5.json  (threshold 0.1400)
+wasitai-768: false positives 7.0% of 484 real; detected 46.4% of 239 AI
+   recraft/v4.1 6% (16); blackforestlabs/flux-3 9% (11); xai/grok-imagine-image/v2.0 12% (8); bytedance/seedream/v5/pro 14% (14); nano-banana-pro 25% (20); meta/muse-image 25% (12); flux-2-pro 31% (13); ideogram/v4.5 35% (17); luma/agent/uni-1/v1 38% (13); openai/gpt-image-2 42% (12); microsoft/mai-image-2.5 50% (12); z-image/turbo 50% (8); qwen-image-2512 57% (7); google/nano-banana-2.1 64% (14); alibaba/qwen-image-3 67% (15); krea-2/turbo 86% (14); kling-image/v3 100% (10); hidream-o1-image 100% (13); flux-2 100% (10)
+defactify-432: false positives 0.3% of 600 real; detected 58.5% of 600 AI
+   midjourney-v6 21% (150); sd3 51% (150); sdxl 75% (150); sd2.1 86% (150)

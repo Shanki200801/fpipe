@@ -1,0 +1,12 @@
+name = "trustmark"
+version = "0.9.2"
+kind = "watermark"
+model_type = "Q"
+
+[license]
+spdx = "MIT"
+commercial_use = true
+redistribution = true
+attribution_required = true
+source_url = "https://github.com/adobe/trustmark"
+notes = "Adobe TrustMark, MIT (verified from the repo LICENSE text). Model weights are downloaded by the library on first use; their separate terms were not independently verified."
