@@ -84,6 +84,9 @@ class Pipeline:
                                                      "target_fpr": self.calibration.get("target_fpr")},
                                            notes=["calibrated logistic fusion"]))
         verdict, why = combine(results)
+        ask = next((r.evidence["review"] for r in results if r.evidence.get("review")), None)
+        if ask and verdict in ("no_ai_signal", "edited"):
+            verdict, why = "possible_ai", ask + (" (also: edited)" if verdict == "edited" else "")
         if verdict in ("no_ai_signal", "edited") and self.review:
             for r in results:
                 low = self.review.get("layers", {}).get(r.layer, {}).get("threshold")

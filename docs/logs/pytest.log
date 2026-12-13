@@ -1,28 +1,47 @@
-# 2026-12-13T03:55:48+05:30 pytest
 ============================= test session starts ==============================
-collecting ... collected 22 items
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/shashank/Projects/forensics-pipeline/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/shashank/Projects/forensics-pipeline
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 36 items
 
-tests/test_fpipe.py::test_policy_commercial_refuses_noncommercial_and_unknown PASSED [  4%]
-tests/test_fpipe.py::test_policy_personal_allows_with_warning PASSED     [  9%]
-tests/test_fpipe.py::test_policy_rejects_bad_value PASSED                [ 13%]
-tests/test_fpipe.py::test_bundled_pack_licenses_are_declared PASSED      [ 18%]
-tests/test_fpipe.py::test_metadata_detects_ai_markers_in_png_text PASSED [ 22%]
-tests/test_fpipe.py::test_metadata_clean_png_is_no_signal PASSED         [ 27%]
-tests/test_fpipe.py::test_metadata_flags_editing_software PASSED         [ 31%]
-tests/test_fpipe.py::test_c2pa_no_manifest_is_no_signal PASSED           [ 36%]
-tests/test_fpipe.py::test_c2pa_declared_ai_vs_camera PASSED              [ 40%]
-tests/test_fpipe.py::test_combine_rules_priority PASSED                  [ 45%]
-tests/test_fpipe.py::test_garbage_input_degrades_to_unknown_not_crash PASSED [ 50%]
-tests/test_fpipe.py::test_early_stop_skips_expensive_layers PASSED       [ 54%]
-tests/test_fpipe.py::test_license_policy_skips_layer_in_pipeline PASSED  [ 59%]
-tests/test_fpipe.py::test_unknown_layer_name_is_a_clear_error PASSED     [ 63%]
-tests/test_fpipe.py::test_review_band_gives_possible_ai PASSED           [ 68%]
-tests/test_fpipe.py::test_shipped_pipelines_load PASSED                  [ 72%]
-tests/test_fpipe.py::test_build_refuses_unbundleable_and_unknown_layers PASSED [ 77%]
-tests/test_fpipe.py::test_layer_prints_do_not_pollute_stdout PASSED      [ 81%]
-tests/test_fpipe.py::test_apply_fusion_math PASSED                       [ 86%]
-tests/test_fpipe.py::test_calibration_hits_target_fpr PASSED             [ 90%]
-tests/test_fpipe.py::test_commfor_onnx_matches_torch PASSED              [ 95%]
-tests/test_fpipe.py::test_http_server_roundtrip PASSED                   [100%]
+tests/test_fpipe.py::test_policy_commercial_refuses_noncommercial_and_unknown PASSED [  2%]
+tests/test_fpipe.py::test_policy_personal_allows_with_warning PASSED     [  5%]
+tests/test_fpipe.py::test_policy_rejects_bad_value PASSED                [  8%]
+tests/test_fpipe.py::test_bundled_pack_licenses_are_declared PASSED      [ 11%]
+tests/test_fpipe.py::test_metadata_detects_ai_markers_in_png_text PASSED [ 13%]
+tests/test_fpipe.py::test_metadata_clean_png_is_no_signal PASSED         [ 16%]
+tests/test_fpipe.py::test_metadata_flags_editing_software PASSED         [ 19%]
+tests/test_fpipe.py::test_c2pa_no_manifest_is_no_signal PASSED           [ 22%]
+tests/test_fpipe.py::test_c2pa_declared_ai_vs_camera PASSED              [ 25%]
+tests/test_fpipe.py::test_combine_rules_priority PASSED                  [ 27%]
+tests/test_fpipe.py::test_garbage_input_degrades_to_unknown_not_crash PASSED [ 30%]
+tests/test_fpipe.py::test_early_stop_skips_expensive_layers PASSED       [ 33%]
+tests/test_fpipe.py::test_license_policy_skips_layer_in_pipeline PASSED  [ 36%]
+tests/test_fpipe.py::test_unknown_layer_name_is_a_clear_error PASSED     [ 38%]
+tests/test_fpipe.py::test_review_band_gives_possible_ai PASSED           [ 41%]
+tests/test_fpipe.py::test_shipped_pipelines_load PASSED                  [ 44%]
+tests/test_fpipe.py::test_build_refuses_unbundleable_and_unknown_layers PASSED [ 47%]
+tests/test_fpipe.py::test_layer_prints_do_not_pollute_stdout PASSED      [ 50%]
+tests/test_fpipe.py::test_apply_fusion_math PASSED                       [ 52%]
+tests/test_fpipe.py::test_calibration_hits_target_fpr PASSED             [ 55%]
+tests/test_fpipe.py::test_commfor_onnx_matches_torch PASSED              [ 58%]
+tests/test_fpipe.py::test_http_server_roundtrip PASSED                   [ 61%]
+tests/test_verifyai.py::test_request_shape PASSED                        [ 63%]
+tests/test_verifyai.py::test_likelihood_mapping[VERY_HIGH-ai-False] PASSED [ 66%]
+tests/test_verifyai.py::test_likelihood_mapping[HIGH-ai-False] PASSED    [ 69%]
+tests/test_verifyai.py::test_likelihood_mapping[MEDIUM-no_signal-True] PASSED [ 72%]
+tests/test_verifyai.py::test_likelihood_mapping[VERY_LOW-no_signal-False] PASSED [ 75%]
+tests/test_verifyai.py::test_signed_genai_manifest[PARTLY_GENAI_CREATION-ai] PASSED [ 77%]
+tests/test_verifyai.py::test_signed_genai_manifest[NON_GENAI_DIGITAL_CREATION-no_signal] PASSED [ 80%]
+tests/test_verifyai.py::test_retries_then_succeeds PASSED                [ 83%]
+tests/test_verifyai.py::test_not_allowlisted_is_unavailable_and_hides_token PASSED [ 86%]
+tests/test_verifyai.py::test_no_project_sends_nothing PASSED             [ 88%]
+tests/test_verifyai.py::test_unsupported_format_sends_nothing PASSED     [ 91%]
+tests/test_verifyai.py::test_medium_becomes_possible_ai PASSED           [ 94%]
+tests/test_verifyai.py::test_runs_after_local_layers_and_is_skipped_when_c2pa_already_decided PASSED [ 97%]
+tests/test_verifyai.py::test_shipped_pipelines_stay_offline_except_online PASSED [100%]
 
-============================== 22 passed in 6.14s ==============================
+============================== 36 passed in 4.98s ==============================

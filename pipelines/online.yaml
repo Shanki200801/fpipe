@@ -1,0 +1,8 @@
+# Default pipeline plus Google Verify AI. UPLOADS EVERY IMAGE TO GOOGLE; may be billed.
+# Needs FPIPE_GCP_PROJECT and Google's allowlist approval (see README).
+pipeline: online
+license_policy: personal
+layers: [c2pa, metadata, commfor, verifyai]
+stop_early_on: [c2pa]           # a signed AI declaration means nothing is uploaded
+calibration: ../calibration/wasitai-fpr1.json
+review_calibration: ../calibration/wasitai-fpr5.json

@@ -22,7 +22,7 @@ from . import layers  # noqa: F401
 from .core import REGISTRY
 from .packs import PackStore, check_license
 
-BUNDLEABLE = {"c2pa", "metadata", "commfor"}
+BUNDLEABLE = {"c2pa", "metadata", "commfor", "verifyai"}
 EXCLUDE = ["torch", "torchvision", "timm", "transformers", "trustmark", "safetensors", "lightning", "sklearn",
            "scipy", "pandas", "pyarrow", "onnx", "huggingface_hub", "matplotlib", "pytest"]
 
@@ -106,9 +106,11 @@ def build(layer_names, output: str, policy: str = "personal", calibration: str |
             cfg["review_calibration"] = "review.json"
         (data / "pipeline.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
         notices = [f"{p.name}@{p.version}: {p.license.spdx}. {p.license.source_url}. {p.license.notes}" for p in packs]
+        online = ("\nverifyai layer: UPLOADS each image to Google's Verify AI API (Google Cloud terms; may be billed)."
+                  if "verifyai" in layer_names else "")
         (data / "NOTICES.txt").write_text(
             "Third-party models embedded in this binary:\n" + ("\n".join(notices) or "(none)") +
-            "\nAlso uses c2pa (Apache-2.0/MIT), ONNX Runtime (MIT), NumPy (BSD), Pillow (MIT-CMU), PyYAML (MIT).\n")
+            "\nAlso uses c2pa (Apache-2.0/MIT), ONNX Runtime (MIT), NumPy (BSD), Pillow (MIT-CMU), PyYAML (MIT)." + online + "\n")
         for p in packs:
             d = data / "packs" / p.name
             d.mkdir(parents=True)
@@ -127,6 +129,8 @@ def build(layer_names, output: str, policy: str = "personal", calibration: str |
         for m in EXCLUDE:
             cmd += ["--exclude-module", m]
         subprocess.check_call(cmd + [str(t / "entry.py")])
+    if "verifyai" in layer_names:
+        print("  note: verifyai uploads each image to Google and needs FPIPE_GCP_PROJECT at run time")
     size = out.stat().st_size / 1e6
     print(f"built {out}  ({size:.0f} MB)  layers={','.join(layer_names)}  policy={policy}")
     for r in reports:

@@ -60,6 +60,20 @@ cat photo.jpg | ./dist/my-classifier          # JSON verdict; no Python or PyTor
 The binary (~143 MB, Linux) embeds the pipeline, thresholds, ONNX model and license notices. It is built for
 the OS/architecture you build on.
 
+### Optional online layer: Google Verify AI
+`verifyai` is the only layer that sends your image off the machine. It adds Google's AI likelihood score and
+C2PA check ([docs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ai-content-detection)).
+The documented response has no separate SynthID result. It is tested here only against mocked responses,
+not against the real API.
+
+1. Create a Google Cloud project and submit the
+   [allowlist request](https://docs.google.com/forms/d/1FJ_3aUdKSpf0zzi9-fFIEkVMEAqjr17yMcrow1U2K20/viewform).
+2. After approval: install the gcloud CLI, run `gcloud auth login`, then `export FPIPE_GCP_PROJECT=your-project`.
+3. `fpipe analyze -p pipelines/online.yaml photo.jpg`
+
+Price: not published as of 13 Dec 2026. Set a budget alert on the project before running it in bulk.
+`HIGH`/`VERY_HIGH` count as AI (change with `min_level`), `MEDIUM` gives `possible_ai`.
+
 ## Verdicts
 
 | Verdict | Meaning |
@@ -102,7 +116,7 @@ fpipe calibrate commfor=runs/mine/scores_commfor.csv --target-fpr 0.01 -o calibr
 ```bash
 pip install -e '.[bench,dev]'
 python bench/get_data.py && bash bench/reproduce.sh   # downloads ~6 GB
-bash tests/get_fixtures.sh && pytest tests/test_fpipe.py
+bash tests/get_fixtures.sh && pytest
 ```
 
 Logs from the last run are in `docs/logs/`.
